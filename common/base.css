@@ -23,10 +23,17 @@ button, input, select { font: inherit; color: inherit; }
 .demo-note p { max-width: none; }
 .muted { color: var(--muted); }
 .num { font-variant-numeric: tabular-nums; }
+td.num { white-space: nowrap; }
 .table-scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); }
 th { font-size: .95rem; }
+.tall { max-height: 420px; overflow-y: auto; }
+.place-field { position: relative; display: grid; gap: 4px; }
+.places { position: absolute; z-index: 5; top: 100%; left: 0; right: 0; margin: 4px 0 0; padding: 4px; list-style: none; max-height: 320px; overflow-y: auto; background: #fff; color: var(--ink); border: 1.5px solid var(--field); border-radius: 8px; box-shadow: 0 10px 28px rgb(0 0 0 / .16); }
+.places li { padding: 10px 12px; border-radius: 5px; cursor: pointer; }
+.places li small { display: block; color: var(--muted); font-size: .88rem; }
+.places li[aria-selected="true"], .places li:hover { background: var(--page); }
 [hidden] { display: none !important; }
 .assistant-field { display: grid; gap: 4px; margin: 12px 0; }
 .assistant-field input { min-height: 44px; padding: 8px 10px; }

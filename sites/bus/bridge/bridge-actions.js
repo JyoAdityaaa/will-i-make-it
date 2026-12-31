@@ -5,27 +5,27 @@ import { HOLD_INPUT, registerBusReads, stand } from "../bus-actions.js";
 import { askToHold } from "../js/hold-form.js";
 import { SITES } from "../js/sites.js";
 
-function hold(request, context) {
-  const reason = stand.problem(request);
-  if (reason) return { ok: false, reason };
+async function hold(request, context) {
+  const found = await stand.find(request);
+  if (!found.ok) return found;
   const style = document.createElement("link");
   style.rel = "stylesheet";
   style.href = new URL("../styles.css", import.meta.url).href;
   document.head.append(style);
-  document.title = "Hold seats, Demo Bus Stand";
+  document.title = "Practice seat hold, Bus Records";
   document.body.className = "hold-window site";
   const brand = document.createElement("header");
-  brand.textContent = "Demo Bus Stand";
+  brand.textContent = "Bus Records";
   const box = document.createElement("main");
   document.body.append(brand, box);
-  return askToHold(box, stand, request, new URL(context.callerOrigin).host);
+  return askToHold(box, stand, found.booking, new URL(context.callerOrigin).host);
 }
 
 export function registerActions(actions) {
   registerBusReads(actions, { availability: "bridge", callerOrigins: ["*"] });
   actions.register({
     name: "hold_seats",
-    description: "Hold seats on one bus. Call it only when asked to hold seats, with the bus, the date and the number of seats. A window opens on this site, where the visitor confirms, so never ask for a name. It returns once the visitor has answered there: ok true with the reference means the seats are held, ok false gives the reason. No payment.",
+    description: "Make a practice seat hold on one bus. No real seat is kept. Call it only when asked to hold seats, with the station, bus, destination, date and number of seats. A window opens on this site, where the visitor confirms, so never ask for a name. It returns once the visitor has answered there: ok true with the reference means the seats are held, ok false gives the reason. No payment.",
     effect: "irreversible",
     availability: "bridge",
     callerOrigins: [SITES.main],

@@ -20,6 +20,11 @@ export function addDays(date, days) {
   return new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
 }
 
+/** The day of the week, from 1 for Monday to 7 for Sunday. */
+export function weekday(date) {
+  return new Date(`${date}T00:00:00Z`).getUTCDay() || 7;
+}
+
 /** "Sat 16 Jan 2027". */
 export function dateLabel(date) {
   const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB",

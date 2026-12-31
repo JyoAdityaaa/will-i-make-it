@@ -30,3 +30,6 @@ form label { display: grid; gap: 4px; width: 100%; }
 .assistant { margin: 48px 0 60px; }
 #agent-app { --ns-primary: #12633a; --ns-accent: #12633a; --ns-fg: #12291d; }
 @media (max-width: 720px) { main.wrap { grid-template-columns: minmax(0, 1fr); } }
+.places-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+#more { justify-self: start; }
+@media (max-width: 720px) { .places-row { grid-template-columns: minmax(0, 1fr); } }

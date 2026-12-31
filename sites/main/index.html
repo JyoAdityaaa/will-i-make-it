@@ -11,7 +11,7 @@
   <script type="module" src="site.js"></script>
 </head>
 <body>
-  <div class="demo-note"><p>Demo with sample data. Not real times or tickets. Not run by any railway or bus company.</p></div>
+  <div class="demo-note"><p>Unofficial student project. Real past records, not live times. Check official times before you travel. It sells no tickets.</p></div>
   <header class="top"><div class="wrap">
     <h1>Will I Make That Bus?</h1>
     <p>Your train and your bus don't talk to each other. This replays your trip on past days and counts how often you'd have reached the bus.</p>
@@ -19,23 +19,33 @@
   <main class="site">
     <div class="wrap desk">
       <form id="trip-form" novalidate aria-label="Your trip">
-        <h2>Guntur to Srisailam</h2>
-        <p class="muted">Train to Markapur Road, then a bus. No direct transport.</p>
-        <label>Train from Guntur <select name="train"></select></label>
-        <label>Bus to Srisailam <select name="bus"></select></label>
-        <label>Time to change <output id="change-value" class="num"></output>
-          <input name="changeMinutes" type="range" min="5" max="60" step="5"></label>
-        <label>Date <input name="date" type="date"></label>
+        <h2>Your trip</h2>
+        <div class="place-field"><label for="from">Train from</label>
+          <input id="from" name="from" type="text" placeholder="Station, such as Guntur"></div>
+        <div class="place-field"><label for="to">Going to, by bus</label>
+          <input id="to" name="to" type="text" placeholder="Place, such as Srisailam"></div>
+        <label>Date the train leaves <input name="date" type="date"></label>
+        <div id="route" hidden>
+          <label>Change from train to bus at <select name="change"></select></label>
+        </div>
+        <div id="services" hidden>
+          <label>Train <select name="train"></select></label>
+          <label>Bus <select name="bus"></select></label>
+          <label>Time to change <output id="change-value" class="num"></output>
+            <input name="changeMinutes" type="range" min="5" max="120" step="5"></label>
+        </div>
         <p id="form-problem" class="problem" role="alert"></p>
         <button class="button">Check my trip</button>
       </form>
       <section id="answer" aria-label="Answer" aria-live="polite"><div id="answer-body"></div></section>
       <template id="answer-empty"><div class="empty">
         <h2>Will the train beat the bus?</h2>
-        <p>Press Check my trip. I'll ask the railway site and the bus site for their past times, with your permission, and count the days.</p>
+        <p>Type where your train starts and the place the bus should take you. I'll find where to change, then count how often you'd have caught the bus on past days.</p>
+        <p>Or try one of these:</p>
+        <div class="row" id="examples"></div>
       </div></template>
       <section id="card" aria-labelledby="card-title" hidden>
-        <h2 id="card-title">Optional: try a demo seat hold</h2>
+        <h2 id="card-title">Optional: try a practice seat hold</h2>
         <p id="card-trip"></p>
         <label>Seats <input name="seats" type="number" min="1" inputmode="numeric" form="trip-form"></label>
         <div id="card-end"></div>
@@ -46,18 +56,19 @@
 @@ASSISTANT@@
     <section class="about site" aria-labelledby="about-title">
       <h2 id="about-title">How the answer is made</h2>
-      <p>For each past day, the page takes the time the train really arrived, adds your time to change, and compares it with the time the bus really left. Cancelled days, and buses that would reach a closed forest gate, count as missed. Ordinary code does the counting, not the AI.</p>
+      <p>For each past day, the page takes the time the train really arrived, adds your time to change, and compares it with the time the bus left. A cancelled train counts as missed. Ordinary code does the counting, not the AI.</p>
+      <p>Real bus leaving times are known only for some days. On the other days the page uses the bus's usual leaving time if it was recorded on at least 3 days, or else the timetable. Those days are marked, and the answer says how many there are.</p>
       <table>
-        <thead><tr><th>Days caught out of 10</th><th>Answer</th></tr></thead>
+        <thead><tr><th>Days caught</th><th>Answer</th></tr></thead>
         <tbody>
-          <tr><td>9 or 10</td><td>Safe</td></tr>
-          <tr><td>6 to 8</td><td>Risky</td></tr>
-          <tr><td>0 to 5</td><td>Don't plan on it</td></tr>
+          <tr><td>At least 9 of every 10</td><td>Safe</td></tr>
+          <tr><td>6 to 8 of every 10</td><td>Risky</td></tr>
+          <tr><td>Fewer than 6 of every 10</td><td>Don't plan on it</td></tr>
           <tr><td>Fewer than 7 days of records</td><td>Not enough records</td></tr>
         </tbody>
       </table>
-      <p>It counts recent days of any weekday. It can't know about a strike, a storm or a festival crowd on your date.</p>
-      <p>The records come from <a href="@@RAILWAY@@/">Demo Railway Records</a> and <a href="@@BUS@@/">Demo Bus Stand</a>, two demo sites with invented data. Any operator of trains, buses, ferries, metros or flights can publish the same <code>past-runs.json</code> file.</p>
+      <p>It covers trips of one direct train, then one direct APSRTC bus, in and near Andhra Pradesh. It can't know about a strike, a storm or a festival crowd on your date.</p>
+      <p>The records come from <a href="@@RAILWAY@@/">Rail Records</a> and <a href="@@BUS@@/">Bus Records</a>. Behind them are open data sets: train arrivals from <a href="https://huggingface.co/datasets/pjay-in/indian-railways-delays">pjay-in/indian-railways-delays</a> (CC BY 4.0), APSRTC times from <a href="https://github.com/reclaimchennai/apsrtc">reclaim.city</a> (ODbL), and station places from <a href="https://github.com/datameet/railways">datameet</a>. Any operator of trains, buses, ferries, metros or flights can publish the same kind of file.</p>
     </section>
   </div>
 </body>

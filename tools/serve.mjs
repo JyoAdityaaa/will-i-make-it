@@ -18,7 +18,7 @@ function readHeaders(file) {
     if (line.startsWith("/")) rules.push([line.trim(), []]);
     else if (line.trim()) rules.at(-1)[1].push(line.trim().split(/:\s*(.*)/s).slice(0, 2));
   }
-  return (url) => rules.filter(([rule]) => rule === "/*" || rule === url).flatMap(([, lines]) => lines);
+  return (url) => rules.filter(([rule]) => rule === url || (rule.endsWith("/*") && url.startsWith(rule.slice(0, -1)))).flatMap(([, lines]) => lines);
 }
 
 for (const [name, url] of Object.entries(urls)) {

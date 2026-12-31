@@ -5,18 +5,18 @@ import { askToHold } from "./hold-form.js";
 import { SITES } from "./sites.js";
 
 const params = new URLSearchParams(location.search);
-const request = { bus: params.get("bus"), date: params.get("date"), seats: Number(params.get("seats")) };
+const request = { ...Object.fromEntries(params), seats: Number(params.get("seats")) };
 const box = document.querySelector("main");
-const reason = stand.problem(request);
+const found = await stand.find(request);
 const tell = (result) => window.opener?.postMessage({ type: "demo-bus-stand-hold", result }, SITES.main);
 
-if (reason) {
+if (found.ok) {
+  tell(await askToHold(box, stand, found.booking, window.opener ? new URL(SITES.main).host : ""));
+} else {
   const title = document.createElement("h1");
   title.textContent = "These seats can't be held";
   const text = document.createElement("p");
-  text.textContent = reason;
+  text.textContent = found.reason;
   box.replaceChildren(title, text);
-  tell({ ok: false, reason });
-} else {
-  tell(await askToHold(box, stand, request, window.opener ? new URL(SITES.main).host : ""));
+  tell({ ok: false, reason: found.reason });
 }

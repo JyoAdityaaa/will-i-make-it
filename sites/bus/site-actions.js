@@ -9,11 +9,12 @@ export function registerActions(actions) {
   registerBusReads(actions);
   actions.register({
     name: "hold_seats",
-    description: "Hold seats on one bus. Call it only when the visitor asks to hold seats, with the bus, the date and the number of seats. A dialog asks the visitor to confirm, so do not ask in chat, and never ask for a name. Returns ok true with the reference, or ok false with the reason. No payment.",
+    description: "Make a practice seat hold on one bus. No real seat is kept. Call it only when the visitor asks to hold seats, with the station, bus, destination, date and number of seats. A dialog asks the visitor to confirm, so do not ask in chat, and never ask for a name. Returns ok true with the reference, or ok false with the reason. No payment.",
     effect: "irreversible",
     inputSchema: HOLD_INPUT,
-    execute: (request) => {
-      const result = stand.hold(request, typed.name);
+    execute: async (request) => {
+      const found = await stand.find(request);
+      const result = found.ok ? stand.hold(found.booking, typed.name) : found;
       typed.name = "";
       page.showHolds();
       return result;

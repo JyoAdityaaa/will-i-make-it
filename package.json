@@ -5,12 +5,11 @@
   "type": "module",
   "license": "Apache-2.0",
   "scripts": {
-    "data": "node tools/make-sample-data.mjs",
     "build": "node tools/build-sites.mjs local",
     "build:live": "node tools/build-sites.mjs live",
     "serve": "node tools/serve.mjs",
     "test": "npm run -s build && node --test \"tests/*.test.mjs\"",
-    "check-data": "node tools/check-past-runs.mjs sites/railway/past-runs.json sites/bus/past-runs.json"
+    "check-data": "node tools/check-past-runs.mjs sites/railway/data sites/bus/data"
   },
   "devDependencies": {
     "playwright-core": "^1.66.1"

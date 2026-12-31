@@ -1,5 +1,5 @@
 {
   "HEADING": "Ask the records desk",
-  "INTRO": "Ask when a sample train runs, or how late it usually arrives.",
+  "INTRO": "Ask which trains reach a station, or how late one usually arrives.",
   "NOTE": "Your messages, and the records the assistant reads, go to the AI provider you choose. Your key stays in this browser and goes only to that provider."
 }

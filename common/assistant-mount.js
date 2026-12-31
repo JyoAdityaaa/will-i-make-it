@@ -5,8 +5,8 @@
 export class AssistantMount {
   /**
    * `options`: greeting; dialogs, by irreversible action: { title, sentence, confirm,
-   * decline, field, details(args) }, where details returns readable details or
-   * { refusal }; onField(action, text); onAllowed(host); onTrace(event).
+   * decline, field, details(args) }, where details returns, or resolves to,
+   * readable details or { refusal }; onField(action, text); onAllowed(host); onTrace(event).
    */
   constructor(options) {
     this.options = { dialogs: {}, ...options };
@@ -53,7 +53,7 @@ export class AssistantMount {
     if (items.length === 1 && isOwn(items[0])) {
       const item = items[0];
       const words = this.options.dialogs[item.action];
-      const details = words.details(item.arguments);
+      const details = await words.details(item.arguments);
       if (details.refusal) throw new Error(details.refusal);
       const answer = await AssistantMount.openDialog(words, details, item);
       confirmed = answer.confirmed;

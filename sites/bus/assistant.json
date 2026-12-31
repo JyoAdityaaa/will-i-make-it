@@ -1,5 +1,5 @@
 {
   "HEADING": "Ask the bus desk",
-  "INTRO": "Ask when the last bus leaves, how late it usually is, or hold seats.",
+  "INTRO": "Ask when the last bus leaves from a station, or how late it usually is.",
   "NOTE": "Your messages, and the bus facts the assistant reads, go to the AI provider you choose. Your key stays in this browser and goes only to that provider. You confirm every hold before it happens."
 }

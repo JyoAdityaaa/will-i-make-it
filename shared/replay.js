@@ -1,9 +1,14 @@
 // Replays a connection on past days and counts how often it was caught.
 // Plain code does all the counting. The AI never sees or changes these numbers.
-import { toMinutes, toTime } from "./past-runs.js";
+import { lateness, median, toMinutes } from "./past-runs.js";
+import { addDays } from "./dates.js";
 
-export const DAYS_SHOWN = 10;
 export const DAYS_NEEDED = 7;
+/** With fewer recorded days than this, the onward service's listed time is used. */
+export const DAYS_FOR_USUAL = 3;
+/** A safer trip never waits longer than this at the change, in minutes. */
+export const LONGEST_WAIT = 240;
+const DAY = 24 * 60;
 
 export const VERDICTS = {
   safe: "Safe",
@@ -11,35 +16,6 @@ export const VERDICTS = {
   avoid: "Don't plan on it",
   unknown: "Not enough records",
 };
-
-function byDate(runs, leg, event) {
-  const found = new Map();
-  for (const run of runs) {
-    if (run.service === leg.service && run.place === leg.place && run.event === event) {
-      found.set(run.date, run);
-    }
-  }
-  return found;
-}
-
-function replayDay(date, first, second, changeMinutes, cutoff) {
-  const day = { date };
-  if (first.status === "ran") {
-    day.arrived = first.actual;
-    day.ready = toTime(toMinutes(first.actual) + changeMinutes);
-  }
-  if (second.status === "ran") day.left = second.actual;
-
-  if (first.status === "cancelled") return { ...day, caught: false, reason: "first-cancelled" };
-  if (second.status === "cancelled") return { ...day, caught: false, reason: "second-cancelled" };
-
-  const left = toMinutes(second.actual);
-  if (toMinutes(day.ready) > left) return { ...day, caught: false, reason: "too-late" };
-  if (cutoff && left + cutoff.minutesAfterDeparture > toMinutes(cutoff.closes)) {
-    return { ...day, caught: false, reason: "gate-closed" };
-  }
-  return { ...day, caught: true, reason: "caught" };
-}
 
 /** Turn a count into a verdict. Whole numbers only, so 9 of 10 is always Safe. */
 export function verdictFor(caught, days) {
@@ -49,57 +25,68 @@ export function verdictFor(caught, days) {
   return "avoid";
 }
 
-/**
- * Replay one connection on the latest past days that both operators have records for.
- *
- * `first` is { service, place } of the arrival. `second` is { service, place, cutoff } of
- * the departure, where cutoff is an optional gate: { closes, minutesAfterDeparture }.
- * A day with a missing or unknown record is left out and never counted either way.
- */
-export function replay({ firstRuns, secondRuns, first, second, changeMinutes }) {
-  if (!Number.isInteger(changeMinutes) || changeMinutes < 0 || changeMinutes > 600) {
-    throw new RangeError("changeMinutes must be a whole number from 0 to 600.");
-  }
-  const arrivals = byDate(firstRuns, first, "arrival");
-  const departures = byDate(secondRuns, second, "departure");
-  const days = [...arrivals.keys()]
-    .filter((date) => departures.has(date))
-    .filter((date) => {
-      const pair = [arrivals.get(date), departures.get(date)];
-      // A cancellation settles the day, even when the other record is unknown.
-      return pair.some((run) => run.status === "cancelled")
-        || pair.every((run) => run.status === "ran");
-    })
-    .sort()
-    .slice(-DAYS_SHOWN)
-    .map((date) =>
-      replayDay(date, arrivals.get(date), departures.get(date), changeMinutes, second.cutoff));
+/** Minutes from the first service's listed arrival to the second's listed departure. */
+export function listedGap(first, second) {
+  return (toMinutes(second.scheduled) - toMinutes(first.scheduled) + DAY) % DAY;
+}
 
-  const caught = days.filter((day) => day.caught).length;
-  const verdict = verdictFor(caught, days.length);
-  return { first: first.service, second: second.service, changeMinutes, days, caught,
-    counted: days.length, verdict, label: VERDICTS[verdict] };
+/** When the onward service usually leaves, against its listed time, and how we know. */
+export function usualLeaving(second) {
+  const late = lateness(second);
+  return late.length < DAYS_FOR_USUAL ? { minutes: 0, from: "timetable" } : { minutes: median(late), from: "records" };
 }
 
 /**
- * Find the trip to suggest in place of `result`: the latest-leaving first leg with a Safe
- * onward service, so the traveller changes their plan as little as possible, and then the
- * onward service that leaves soonest. Returns null when nothing is Safe.
+ * Replay one connection on every recorded day of the first service.
  *
- * `firsts` items are { service, place, departs }. `seconds` items are
- * { service, place, departs, cutoff }.
+ * On a day with a record of the onward service, its real leaving time is used. On other
+ * days its usual leaving time is used, and the day is marked `estimated`. A day the first
+ * service has no record for is left out and never counted either way.
  */
-export function findSafer({ firstRuns, secondRuns, firsts, seconds, changeMinutes, result }) {
-  const safe = [];
-  for (const first of firsts) {
-    for (const second of seconds) {
+export function replay({ first, second, changeMinutes }) {
+  if (!Number.isInteger(changeMinutes) || changeMinutes < 0 || changeMinutes > 600) {
+    throw new RangeError("changeMinutes must be a whole number from 0 to 600.");
+  }
+  // A listed time earlier in the day than the arrival means the next day's service.
+  const nextDay = toMinutes(second.scheduled) < toMinutes(first.scheduled);
+  const usual = usualLeaving(second);
+  const days = Object.keys(first.days).sort().map((date) => {
+    const arrived = first.days[date];
+    const real = second.days[nextDay ? addDays(date, 1) : date];
+    if (arrived === "cancelled") return { date, caught: false, reason: "first-cancelled" };
+    const ready = toMinutes(arrived) + changeMinutes;
+    const day = { date, arrived, ready, estimated: real === undefined || real === "cancelled" };
+    if (real === "cancelled") return { ...day, estimated: false, caught: false, reason: "second-cancelled" };
+    day.left = (real === undefined ? toMinutes(second.scheduled) + usual.minutes : toMinutes(real)) + (nextDay ? DAY : 0);
+    return { ...day, caught: ready <= day.left, reason: ready <= day.left ? "caught" : "too-late" };
+  });
+  const caught = days.filter((day) => day.caught).length;
+  const cancelled = days.filter(({ reason }) => reason === "first-cancelled").map(({ date }) => date);
+  const verdict = verdictFor(caught, days.length);
+  return { first: first.service, second: second.service, changeMinutes, nextDay, days, caught, counted: days.length, cancelled,
+    secondRecorded: days.filter(({ estimated, left }) => left !== undefined && !estimated).length,
+    secondFrom: usual.from, verdict, label: VERDICTS[verdict] };
+}
+
+/**
+ * Find the trip to suggest in place of `result`: the Safe one that changes the traveller's
+ * plan least. That is the first service nearest in time to the one they chose, starting
+ * with that same service, and then the onward service that leaves soonest.
+ *
+ * `minutesFor(second)` gives the time to change. Returns null when nothing is Safe.
+ */
+export function findSafer({ firsts, seconds, minutesFor, result }) {
+  const chosen = toMinutes(firsts.find(({ service }) => service === result.first).scheduled);
+  const apart = (first) => Math.abs(toMinutes(first.scheduled) - chosen);
+  for (const first of [...firsts].sort((a, b) => apart(a) - apart(b))) {
+    const onward = seconds.map((second) => ({ second, gap: listedGap(first, second) }))
+      .filter(({ second, gap }) => gap >= minutesFor(second) && gap <= LONGEST_WAIT)
+      .sort((a, b) => a.gap - b.gap);
+    for (const { second } of onward) {
       if (first.service === result.first && second.service === result.second) continue;
-      const found = replay({ firstRuns, secondRuns, first, second, changeMinutes });
-      if (found.verdict === "safe") {
-        safe.push({ found, firstLeaves: toMinutes(first.departs), secondLeaves: toMinutes(second.departs) });
-      }
+      const found = replay({ first, second, changeMinutes: minutesFor(second) });
+      if (found.verdict === "safe") return found;
     }
   }
-  safe.sort((a, b) => b.firstLeaves - a.firstLeaves || a.secondLeaves - b.secondLeaves);
-  return safe.length ? safe[0].found : null;
+  return null;
 }

@@ -16,12 +16,12 @@ const TEXT = /\.(html|js|json|hocon|css)$/;
 const PROTOCOL = "nsdeploy"; // the protocol name in the runtime's README
 
 const SITES = {
-  railway: { network: "demo_railway_records", front: "rail_records", brand: "Demo Railway Records",
+  railway: { network: "demo_railway_records", front: "rail_records", brand: "Rail Records",
     primary: "#1b4a9c", tools: ["find_trains", "get_past_arrivals"], partners: [] },
-  bus: { network: "demo_bus_stand", front: "bus_desk", brand: "Demo Bus Stand",
+  bus: { network: "demo_bus_stand", front: "bus_desk", brand: "Bus Records",
     primary: "#12633a", tools: ["find_buses", "get_past_departures", "hold_seats"], partners: [] },
   main: { network: "will_i_make_that_bus", front: "trip_guide", brand: "Will I Make That Bus?",
-    primary: "#17150f", tools: ["get_trip", "check_trip", "set_trip"], partners: ["railway", "bus"] },
+    primary: "#17150f", tools: ["get_trip", "find_route", "check_trip", "use_safer_trip"], partners: ["railway", "bus"] },
 };
 
 const which = process.argv[2] || "local";
@@ -69,7 +69,7 @@ function manifest(site, network) {
 function headers(site) {
   const open = ["/agent-manifest.json", `/${site.network}.network.json`, "/links.json", "/agent-mcp.json",
     `/.well-known/${PROTOCOL}.json`, `/.well-known/${PROTOCOL}-agent.json`,
-    ...(site.partners.length ? [] : ["/past-runs.json", "/services.json"])];
+    ...(site.partners.length ? [] : ["/data/*"])];
   const partners = site.partners.map((partner) => urls[partner]).join(" ");
   // https: in connect-src lets a visitor choose any AI provider.
   const policy = ["default-src 'self'", "script-src 'self'", "worker-src 'self' blob:", "style-src 'self' 'unsafe-inline'",
@@ -90,7 +90,7 @@ for (const [name, site] of Object.entries(SITES)) {
   cpSync(path.join(ROOT, "sites", name), out, { recursive: true });
   cpSync(path.join(ROOT, "shared"), path.join(out, "shared"), { recursive: true });
   cpSync(path.join(VENDOR, "runtime"), path.join(out, "runtime"), { recursive: true });
-  for (const file of ["base.css", "assistant.css", "assistant-mount.js", "fonts"]) {
+  for (const file of ["base.css", "assistant.css", "assistant-mount.js", "place-box.js", "fonts"]) {
     cpSync(path.join(ROOT, "common", file), path.join(out, "common", file), { recursive: true });
   }
   const words = JSON.parse(readFileSync(path.join(out, "assistant.json"), "utf8"));

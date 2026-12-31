@@ -3,50 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Demo Bus Stand</title>
-  <meta name="description" content="A demo site with invented bus times, past departures and seat holds.">
+  <title>Bus Records</title>
+  <meta name="description" content="When APSRTC buses leave near railway stations, and when they really left, from open records.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/page.js"></script>
   <script type="module" src="site.js"></script>
 </head>
 <body>
-  <div class="demo-note"><p>Demo with sample data. Not a real ticket. Not run by any bus company.</p></div>
+  <div class="demo-note"><p>Unofficial student project. Real timetable and past records, not live times. Not run by APSRTC. It sells no tickets.</p></div>
   <header class="top"><div class="wrap">
-    <h1>Demo Bus Stand</h1>
-    <p>Buses from Markapur bus stand to Srisailam. <span id="gate"></span></p>
+    <h1>Bus Records</h1>
+    <p>APSRTC buses near railway stations, and when they really left.</p>
   </div></header>
   <main class="wrap site">
     <section aria-labelledby="board-title" class="wide">
-      <h2 id="board-title">Buses to Srisailam</h2>
+      <div class="places-row">
+        <div class="place-field"><label for="station">Station</label><input id="station" type="text"></div>
+        <div class="place-field"><label for="to">Going to (optional)</label><input id="to" type="text"></div>
+      </div>
+      <p id="problem" class="problem" role="alert"></p>
+      <h2 id="board-title">Buses</h2>
       <div class="table-scroll"><table id="board">
-        <thead><tr><th>Leaves</th><th>To</th><th>Seats left</th><th>Records</th></tr></thead>
+        <thead><tr><th>Leaves</th><th>Bus</th><th>Stop</th><th>Records</th></tr></thead>
         <tbody></tbody>
       </table></div>
-    </section>
-    <section aria-labelledby="hold-title">
-      <h2 id="hold-title">Hold seats</h2>
-      <form id="hold-form" novalidate>
-        <label>Bus <select name="bus"></select></label>
-        <label>Date <input name="date" type="date"></label>
-        <label>Seats <input name="seats" type="number" min="1" value="2" inputmode="numeric"></label>
-        <p id="hold-problem" class="problem" role="alert"></p>
-        <button class="button">Review hold</button>
-      </form>
-    </section>
-    <section aria-labelledby="holds-title">
-      <h2 id="holds-title" tabindex="-1">My holds</h2>
-      <p id="no-holds">No seats held in this browser.</p>
-      <ul id="holds"></ul>
+      <button id="more" class="button quiet" type="button" hidden></button>
     </section>
     <section aria-labelledby="past-title" class="wide">
-      <h2 id="past-title">Past departures</h2>
+      <h2 id="past-title" tabindex="-1">Past departures</h2>
       <p id="past-summary" aria-live="polite"></p>
       <div class="table-scroll"><table id="past">
         <thead><tr><th>Day</th><th>Listed</th><th>Left</th><th>Result</th></tr></thead>
         <tbody></tbody>
       </table></div>
-      <p class="muted">Other sites can read these days as <a href="past-runs.json">past-runs.json</a>.</p>
+      <p class="muted"><span id="updated"></span> Other sites can read this station as <a id="file" href="data/MRK.json">one small file</a>.</p>
+    </section>
+    <section aria-labelledby="hold-title">
+      <h2 id="hold-title">Practice seat hold</h2>
+      <p class="muted">Shows how a bus site could hold a seat. No real seat is kept.</p>
+      <form id="hold-form" novalidate>
+        <label>Bus <select name="bus"></select></label>
+        <label>Date <input name="date" type="date"></label>
+        <label>Seats <input name="seats" type="number" min="1" value="2" inputmode="numeric"></label>
+        <p id="hold-problem" class="problem" role="alert"></p>
+        <button class="button quiet">Review hold</button>
+      </form>
+    </section>
+    <section aria-labelledby="holds-title">
+      <h2 id="holds-title" tabindex="-1">Practice holds</h2>
+      <p id="no-holds">No holds in this browser.</p>
+      <ul id="holds"></ul>
     </section>
   </main>
   <div class="wrap">
