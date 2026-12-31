@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo Railway Records</title>
+  <meta name="description" content="A demo site with invented past arrival times for three trains.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <div class="demo-note"><p>Demo with sample data. Not real train times. Not run by any railway.</p></div>
+  <header class="top"><div class="wrap">
+    <h1>Demo Railway Records</h1>
+    <p>How trains from Guntur to Markapur Road really arrived.</p>
+  </div></header>
+  <main class="wrap site">
+    <section aria-labelledby="board-title" class="board">
+      <h2 id="board-title">Departures from Guntur</h2>
+      <div class="table-scroll"><table id="board">
+        <thead><tr><th>Leaves</th><th>To</th><th>Due</th><th>Records</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+    <section aria-labelledby="past-title">
+      <h2 id="past-title">Past arrivals</h2>
+      <p id="past-summary" aria-live="polite"></p>
+      <div class="table-scroll"><table id="past">
+        <thead><tr><th>Day</th><th>Due</th><th>Arrived</th><th>Result</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="muted">Other sites can read these days as <a href="past-runs.json">past-runs.json</a>.</p>
+    </section>
+  </main>
+  <div class="wrap">
+@@ASSISTANT@@
+  </div>
+</body>
+</html>

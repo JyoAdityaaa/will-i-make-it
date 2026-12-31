@@ -1,0 +1,32 @@
+@import url(common/base.css);
+@import url(common/assistant.css);
+:root { --page: #f1f6f0; --ink: #12291d; --muted: #4a6154; --line: #c7d8cb; --field: #7a9584; --link: #12633a; --action: #12633a; --on-action: #fff; --focus: #e08a00; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+.top { background: #12633a; color: #fff; padding: 26px 0; }
+.top h1 { font-size: 2.6rem; }
+main.wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding-top: 32px; }
+main.wrap > section { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.wide { grid-column: 1 / -1; }
+#board td { font: 600 1.35rem/1.3 "Barlow Condensed", sans-serif; }
+#board button { background: #fff; border: 1.5px solid var(--action); color: var(--action); border-radius: 6px; padding: 4px 14px; cursor: pointer; white-space: nowrap; }
+#board button[aria-pressed="true"], #board button:hover { background: var(--action); color: #fff; }
+form { display: grid; gap: 12px; justify-items: start; }
+form label { display: grid; gap: 4px; width: 100%; }
+.problem { color: #a3201a; font-weight: 600; }
+.problem:empty { display: none; }
+#holds { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+#holds li { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; background: #fff; padding: 14px 16px; border-radius: 8px; }
+.reference { font: 700 1.7rem/1.1 "Barlow Condensed", sans-serif; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 16px 0; }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; }
+.hold-dialog { border: 0; border-radius: 10px; padding: 26px; width: min(480px, 92vw); color: var(--ink); }
+.hold-dialog::backdrop { background: rgb(18 41 29 / .55); }
+.hold-dialog h1, .hold-window h1 { font-size: 2rem; }
+.hold-dialog .button, .hold-window .button { margin-top: 8px; }
+.hold-window > header { background: #12633a; color: #fff; padding: 14px 24px; font: 700 1.5rem "Barlow Condensed", sans-serif; }
+.hold-window > main { max-width: 520px; padding: 24px; }
+.assistant { margin: 48px 0 60px; }
+#agent-app { --ns-primary: #12633a; --ns-accent: #12633a; --ns-fg: #12291d; }
+@media (max-width: 720px) { main.wrap { grid-template-columns: minmax(0, 1fr); } }

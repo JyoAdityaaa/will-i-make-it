@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo Bus Stand</title>
+  <meta name="description" content="A demo site with invented bus times, past departures and seat holds.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <div class="demo-note"><p>Demo with sample data. Not a real ticket. Not run by any bus company.</p></div>
+  <header class="top"><div class="wrap">
+    <h1>Demo Bus Stand</h1>
+    <p>Buses from Markapur bus stand to Srisailam. <span id="gate"></span></p>
+  </div></header>
+  <main class="wrap site">
+    <section aria-labelledby="board-title" class="wide">
+      <h2 id="board-title">Buses to Srisailam</h2>
+      <div class="table-scroll"><table id="board">
+        <thead><tr><th>Leaves</th><th>To</th><th>Seats left</th><th>Records</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+    <section aria-labelledby="hold-title">
+      <h2 id="hold-title">Hold seats</h2>
+      <form id="hold-form" novalidate>
+        <label>Bus <select name="bus"></select></label>
+        <label>Date <input name="date" type="date"></label>
+        <label>Seats <input name="seats" type="number" min="1" value="2" inputmode="numeric"></label>
+        <p id="hold-problem" class="problem" role="alert"></p>
+        <button class="button">Review hold</button>
+      </form>
+    </section>
+    <section aria-labelledby="holds-title">
+      <h2 id="holds-title" tabindex="-1">My holds</h2>
+      <p id="no-holds">No seats held in this browser.</p>
+      <ul id="holds"></ul>
+    </section>
+    <section aria-labelledby="past-title" class="wide">
+      <h2 id="past-title">Past departures</h2>
+      <p id="past-summary" aria-live="polite"></p>
+      <div class="table-scroll"><table id="past">
+        <thead><tr><th>Day</th><th>Listed</th><th>Left</th><th>Result</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="muted">Other sites can read these days as <a href="past-runs.json">past-runs.json</a>.</p>
+    </section>
+  </main>
+  <div class="wrap">
+@@ASSISTANT@@
+  </div>
+</body>
+</html>

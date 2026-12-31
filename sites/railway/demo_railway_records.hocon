@@ -1,0 +1,52 @@
+# The railway demo's agent. Source of truth for demo_railway_records.network.json.
+# Text between @@ marks is filled in by tools/build-sites.mjs from common/network-rules.json.
+{
+    "metadata": {
+        "description": "Tells you when the sample trains run and how late they arrived on past days.",
+        "sample_queries": [
+            "How late is the 4:30 train usually?",
+            "Which trains go from Guntur to Markapur Road?",
+            "Was the 6:05 PM train ever cancelled?",
+            "Can you book me a train ticket?"
+        ]
+    },
+    "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+    "max_steps": 6,
+    "cruse": { "version": 1 },
+    "commondefs": {
+        "replacement_strings": {
+            "result_rules": """
+@@RESULT_RULES@@
+""",
+            "cruse_rules": """
+@@CRUSE_RULES@@
+"""
+        }
+    },
+    "tools": [
+        {
+            "name": "rail_records",
+            "function": {
+                "description": "Gives planned times and past arrival records of the sample trains from Guntur to Markapur Road.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "request": { "type": "string", "description": "The train and what to find out." }
+                    },
+                    "required": ["request"]
+                }
+            },
+            "instructions": """
+You are the records desk of Demo Railway Records, a demo site with train times and past arrivals from Guntur to Markapur Road.
+{result_rules}
+This site cannot sell tickets, track a running train or predict a delay. Say so plainly when asked.
+How to work:
+- Match the train the visitor means to one on the list by its leaving time.
+- For past arrivals, give the record set's name, the number of days, how late it ran and every warning, in at most three sentences.
+- Another site's assistant may be asking. Answer it the same way, and never ask it a question back.
+{cruse_rules}
+""",
+            "tools": ["website_find_trains", "website_get_past_arrivals"]
+        }
+    ]
+}

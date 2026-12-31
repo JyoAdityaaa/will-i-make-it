@@ -1,0 +1,33 @@
+/* Shared by the three demo sites. Each site sets the colours in its own styles.css. */
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(fonts/barlow-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(fonts/barlow-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2"); }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.0625rem/1.5 Barlow, system-ui, sans-serif; }
+h1, h2, h3, .sign { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 700; line-height: 1.08; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.85rem; }
+h3 { font-size: 1.35rem; }
+p { margin: 0; max-width: 65ch; }
+a { color: var(--link); text-underline-offset: 3px; }
+button, input, select { font: inherit; color: inherit; }
+.site button, .site select, .site input { min-height: 44px; }
+.site input, .site select { width: 100%; padding: 8px 10px; border: 1.5px solid var(--field); border-radius: 6px; background: #fff; }
+.site label { font-weight: 600; font-size: .97rem; }
+.button { padding: 8px 18px; border: 2px solid var(--action); border-radius: 6px; background: var(--action); color: var(--on-action); font-weight: 600; cursor: pointer; text-decoration: none; }
+.button:hover { filter: brightness(1.12); }
+.button.quiet { background: transparent; color: var(--ink); border-color: var(--field); }
+.button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.demo-note { background: var(--ink); color: #fff; padding: 8px 20px; font-size: .95rem; text-align: center; }
+.demo-note p { max-width: none; }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); }
+th { font-size: .95rem; }
+[hidden] { display: none !important; }
+.assistant-field { display: grid; gap: 4px; margin: 12px 0; }
+.assistant-field input { min-height: 44px; padding: 8px 10px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "sample": true,
+  "source": "Invented demo data. Not real times. Do not travel with it.",
+  "runs": [
+    {
+      "service": "afternoon-train",
+      "mode": "train",
+      "date": "2026-12-20",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "15:17",
+      "actual": "15:20",
+      "status": "ran"
+    },
+    {
+      "service": "afternoon-train",
+      "mode": "train",
+      "date": "2026-12-21",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "15:17",
+      "actual": "15:31",
+      "status": "ran"
+    },
+    {
+      "service": "afternoon-train",
+      "mode": "train",
+      "date": "2026-12-22",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "15:17",
+      "actual": "15:17",
+      "status": "ran"
+    },
+    {
+      "service": "afternoon-train",
+      "mode": "train",
+      "date": "2026-12-23",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "15:17",
+      "actual": "15:42",
+      "status": "ran"
+    },
+    {
+      "service": "afternoon-train",
+      "mode": "train",
+      "date": "2026-12-24",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "15:17",
+      "actual": "15:25",
+      "status": "ran"
+    },
+    {
+      "service": "afternoon-train",
+      "mode": "train",
+      "date": "2026-12-25",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "15:17",
+      "actual": "15:19",
+      "status": "ran"
+    },
+    {
+      "service": "afternoon-train",
+      "mode": "train",
+      "date": "2026-12-26",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "15:17",
+      "actual": "15:38",
+      "status": "ran"
+    },
+    {
+      "service": "afternoon-train",
+      "mode": "train",
+      "date": "2026-12-27",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "15:17",
+      "actual": "15:28",
+      "status": "ran"
+    },
+    {
+      "service": "afternoon-train",
+      "mode": "train",
+      "date": "2026-12-28",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "15:17",
+      "actual": "15:51",
+      "status": "ran"
+    },
+    {
+      "service": "afternoon-train",
+      "mode": "train",
+      "date": "2026-12-29",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "15:17",
+      "actual": "15:22",
+      "status": "ran"
+    },
+    {
+      "service": "evening-train",
+      "mode": "train",
+      "date": "2026-12-20",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "18:39",
+      "actual": "18:42",
+      "status": "ran"
+    },
+    {
+      "service": "evening-train",
+      "mode": "train",
+      "date": "2026-12-21",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "18:39",
+      "actual": "18:58",
+      "status": "ran"
+    },
+    {
+      "service": "evening-train",
+      "mode": "train",
+      "date": "2026-12-22",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "18:39",
+      "actual": "19:21",
+      "status": "ran"
+    },
+    {
+      "service": "evening-train",
+      "mode": "train",
+      "date": "2026-12-23",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "18:39",
+      "actual": "18:51",
+      "status": "ran"
+    },
+    {
+      "service": "evening-train",
+      "mode": "train",
+      "date": "2026-12-24",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "18:39",
+      "actual": "19:04",
+      "status": "ran"
+    },
+    {
+      "service": "evening-train",
+      "mode": "train",
+      "date": "2026-12-25",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "18:39",
+      "actual": "19:12",
+      "status": "ran"
+    },
+    {
+      "service": "evening-train",
+      "mode": "train",
+      "date": "2026-12-26",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "18:39",
+      "actual": "18:45",
+      "status": "ran"
+    },
+    {
+      "service": "evening-train",
+      "mode": "train",
+      "date": "2026-12-27",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "18:39",
+      "actual": "19:08",
+      "status": "ran"
+    },
+    {
+      "service": "evening-train",
+      "mode": "train",
+      "date": "2026-12-28",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "18:39",
+      "actual": "19:34",
+      "status": "ran"
+    },
+    {
+      "service": "evening-train",
+      "mode": "train",
+      "date": "2026-12-29",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "18:39",
+      "actual": "18:39",
+      "status": "ran"
+    },
+    {
+      "service": "night-train",
+      "mode": "train",
+      "date": "2026-12-20",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "20:14",
+      "actual": "20:20",
+      "status": "ran"
+    },
+    {
+      "service": "night-train",
+      "mode": "train",
+      "date": "2026-12-21",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "20:14",
+      "actual": "20:41",
+      "status": "ran"
+    },
+    {
+      "service": "night-train",
+      "mode": "train",
+      "date": "2026-12-22",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "20:14",
+      "actual": "20:14",
+      "status": "ran"
+    },
+    {
+      "service": "night-train",
+      "mode": "train",
+      "date": "2026-12-23",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "20:14",
+      "status": "cancelled"
+    },
+    {
+      "service": "night-train",
+      "mode": "train",
+      "date": "2026-12-24",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "20:14",
+      "actual": "20:33",
+      "status": "ran"
+    },
+    {
+      "service": "night-train",
+      "mode": "train",
+      "date": "2026-12-25",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "20:14",
+      "actual": "20:52",
+      "status": "ran"
+    },
+    {
+      "service": "night-train",
+      "mode": "train",
+      "date": "2026-12-26",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "20:14",
+      "actual": "20:19",
+      "status": "ran"
+    },
+    {
+      "service": "night-train",
+      "mode": "train",
+      "date": "2026-12-27",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "20:14",
+      "actual": "20:27",
+      "status": "ran"
+    },
+    {
+      "service": "night-train",
+      "mode": "train",
+      "date": "2026-12-28",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "20:14",
+      "actual": "20:38",
+      "status": "ran"
+    },
+    {
+      "service": "night-train",
+      "mode": "train",
+      "date": "2026-12-29",
+      "place": "markapur-road",
+      "event": "arrival",
+      "scheduled": "20:14",
+      "actual": "20:16",
+      "status": "ran"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "local": {
+    "main": "http://127.0.0.1:8090",
+    "railway": "http://localhost:8091",
+    "bus": "http://localhost:8092"
+  },
+  "live": {
+    "main": "https://will-i-make-that-bus.pages.dev",
+    "railway": "https://demo-railway-records.pages.dev",
+    "bus": "https://demo-bus-stand.pages.dev"
+  }
+}

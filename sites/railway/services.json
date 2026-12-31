@@ -1,0 +1,30 @@
+{
+  "sample": true,
+  "source": "Invented demo data. Not real times. Do not travel with it.",
+  "from": "Guntur",
+  "to": "Markapur Road",
+  "place": "markapur-road",
+  "services": [
+    {
+      "service": "afternoon-train",
+      "name": "1:00 PM train",
+      "departs": "13:00",
+      "arrives": "15:17",
+      "place": "markapur-road"
+    },
+    {
+      "service": "evening-train",
+      "name": "4:30 PM train",
+      "departs": "16:30",
+      "arrives": "18:39",
+      "place": "markapur-road"
+    },
+    {
+      "service": "night-train",
+      "name": "6:05 PM train",
+      "departs": "18:05",
+      "arrives": "20:14",
+      "place": "markapur-road"
+    }
+  ]
+}

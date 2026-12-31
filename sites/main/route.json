@@ -1,0 +1,45 @@
+{
+  "sample": true,
+  "source": "Invented demo data. Not real times. Do not travel with it.",
+  "from": "Guntur",
+  "change": "Markapur Road",
+  "to": "Srisailam",
+  "changeMinutes": 25,
+  "trains": [
+    {
+      "service": "afternoon-train",
+      "name": "1:00 PM train",
+      "departs": "13:00",
+      "arrives": "15:17"
+    },
+    {
+      "service": "evening-train",
+      "name": "4:30 PM train",
+      "departs": "16:30",
+      "arrives": "18:39"
+    },
+    {
+      "service": "night-train",
+      "name": "6:05 PM train",
+      "departs": "18:05",
+      "arrives": "20:14"
+    }
+  ],
+  "buses": [
+    {
+      "service": "afternoon-bus",
+      "name": "4:30 PM bus",
+      "departs": "16:30"
+    },
+    {
+      "service": "new-bus",
+      "name": "5:15 PM bus (new)",
+      "departs": "17:15"
+    },
+    {
+      "service": "last-bus",
+      "name": "7:15 PM bus (last bus)",
+      "departs": "19:15"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "HEADING": "Or just ask",
+  "INTRO": "Say your trip in one sentence. The agents ask the railway and bus sites, then fill in the same answer above.",
+  "NOTE": "Your messages, and the trip details the agents read, go to the AI provider you choose. Your key stays in this browser and goes only to that provider. A card asks you before a partner site is contacted. If you allow it, this page may also read that site's past times until you reload."
+}

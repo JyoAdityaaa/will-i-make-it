@@ -1,0 +1,93 @@
+# The main site's two agents. Source of truth for will_i_make_that_bus.network.json.
+# Text between @@ marks is filled in by tools/build-sites.mjs from common/network-rules.json.
+{
+    "metadata": {
+        "description": "Tells you, while you plan, whether you will reach your bus after your train, and finds a safer trip.",
+        "sample_queries": [
+            "I'm taking the 4:30 train from Guntur tomorrow, then the last bus to Srisailam. Will I make it?",
+            "I need 35 minutes to change from the 4:30 PM train to the 7:15 PM bus. Is that enough?",
+            "Which train should I take to be sure of a bus to Srisailam?",
+            "Hold 2 seats on the 4:30 PM bus to Srisailam tomorrow.",
+            "Can you book my train ticket?"
+        ]
+    },
+    "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+    "max_steps": 10,
+    "cruse": { "version": 1 },
+    # The names on the permission cards.
+    "link_labels": {
+        "@@RAILWAY@@/demo_railway_records": "Demo Railway Records",
+        "@@BUS@@/demo_bus_stand": "Demo Bus Stand"
+    },
+    "commondefs": {
+        "replacement_strings": {
+            "result_rules": """
+@@RESULT_RULES@@
+""",
+            "partner_rules": """
+@@PARTNER_RULES@@
+""",
+            "cruse_rules": """
+@@CRUSE_RULES@@
+"""
+        }
+    },
+    "tools": [
+        {
+            "name": "trip_guide",
+            "function": {
+                "description": "Tells a traveller whether they will reach a bus after a train, and finds a safer trip.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "request": { "type": "string", "description": "The request in plain language." }
+                    },
+                    "required": ["request"]
+                }
+            },
+            "instructions": """
+You are the trip guide of Will I Make That Bus?, a demo site that says whether a traveller will reach their bus after their train, from Guntur to Srisailam by way of Markapur Road.
+{result_rules}
+This site cannot sell tickets, track a running train or bus, or plan other routes. Say so plainly when asked.
+How to work:
+- To answer whether a trip works, both partners' records must be allowed. For each one get_trip shows as not allowed, first ask that partner: demo_railway_records for the past arrivals of the train, and demo_bus_stand for the past departures of the bus. Then ask trip_checker, with the train, bus, date, minutes to change and number of people the visitor gave.
+- If a partner did not answer or was declined, say you can't check without its records, and stop.
+- To change the trip, or when the visitor accepts a safer trip, ask trip_checker.
+- To hold seats, ask only demo_bus_stand: "Hold N seats on the 4:30 PM bus on YYYY-MM-DD", from the trip in get_trip. Do it only when the visitor asks to hold.
+- Start an answer with Safe, Risky, Don't plan on it or Not enough records, then the days caught out of the days counted. If there is a safer trip, name its train, bus and count, and offer to switch.
+{partner_rules}
+{cruse_rules}
+""",
+            "tools": [
+                "website_get_trip",
+                "trip_checker",
+                "@@RAILWAY@@/demo_railway_records",
+                "@@BUS@@/demo_bus_stand"
+            ]
+        },
+        {
+            "name": "trip_checker",
+            "function": {
+                "description": "Checks a trip against past days, or changes the trip card on the page. It cannot see the chat, so give every detail.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "request": { "type": "string", "description": "Check or change, with the train, bus, date, minutes to change and number of people the visitor gave." }
+                    },
+                    "required": ["request"]
+                }
+            },
+            "instructions": """
+You check and change the trip on the page of Will I Make That Bus? for the trip guide. Your answer goes to the guide, not to the visitor.
+{result_rules}
+How to work:
+- Match the train and the bus to the ids on the page. If the request names no bus, use the last bus.
+- To answer whether a trip works, check it. To change it, set it.
+- Use only details in the request. If the train is missing, change nothing and say so.
+- Reply in short plain text with the answer, the days caught and counted, and the safer trip if there is one, or the reason it was refused.
+Do not call render_cruse.
+""",
+            "tools": ["website_get_trip", "website_check_trip", "website_set_trip"]
+        }
+    ]
+}
