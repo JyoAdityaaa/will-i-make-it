@@ -5,8 +5,8 @@
     "bus": "http://localhost:8092"
   },
   "live": {
-    "main": "https://will-i-make-that-bus.pages.dev",
-    "railway": "https://demo-railway-records.pages.dev",
-    "bus": "https://demo-bus-stand.pages.dev"
+    "main": "https://will-i-make-it.mjyothiraditya.workers.dev",
+    "railway": "https://demo-railway-records.mjyothiraditya.workers.dev",
+    "bus": "https://demo-bus-stand.mjyothiraditya.workers.dev"
   }
 }
