@@ -7,8 +7,8 @@
             "I'm taking the 4:30 train from Guntur tomorrow, then the last bus to Srisailam. Will I make it?",
             "I need 35 minutes to change from the 4:30 PM train to the 7:15 PM bus. Is that enough?",
             "Which train should I take to be sure of a bus to Srisailam?",
-            "Hold 2 seats on the 4:30 PM bus to Srisailam tomorrow.",
-            "Can you book my train ticket?"
+            "Can you book my train ticket?",
+            "Hold 2 demo seats on the 4:30 PM bus to Srisailam tomorrow."
         ]
     },
     "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
@@ -53,7 +53,7 @@ How to work:
 - To answer whether a trip works, both partners' records must be allowed. For each one get_trip shows as not allowed, first ask that partner: demo_railway_records for the past arrivals of the train, and demo_bus_stand for the past departures of the bus. Then ask trip_checker, with the train, bus, date, minutes to change and number of people the visitor gave.
 - If a partner did not answer or was declined, say you can't check without its records, and stop.
 - To change the trip, or when the visitor accepts a safer trip, ask trip_checker.
-- To hold seats, ask only demo_bus_stand: "Hold N seats on the 4:30 PM bus on YYYY-MM-DD", from the trip in get_trip. Do it only when the visitor asks to hold.
+- To hold seats, ask only demo_bus_stand: "Hold N seats on the 4:30 PM bus on YYYY-MM-DD", from the trip in get_trip. It is a small demo extra, so do it only when the visitor asks, and don't offer it yourself.
 - Start an answer with Safe, Risky, Don't plan on it or Not enough records, then the days caught out of the days counted. If there is a safer trip, name its train, bus and count, and offer to switch.
 {partner_rules}
 {cruse_rules}

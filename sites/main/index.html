@@ -25,10 +25,7 @@
         <label>Bus to Srisailam <select name="bus"></select></label>
         <label>Time to change <output id="change-value" class="num"></output>
           <input name="changeMinutes" type="range" min="5" max="60" step="5"></label>
-        <div class="pair">
-          <label>Date <input name="date" type="date"></label>
-          <label>Seats <input name="seats" type="number" min="1" inputmode="numeric"></label>
-        </div>
+        <label>Date <input name="date" type="date"></label>
         <p id="form-problem" class="problem" role="alert"></p>
         <button class="button">Check my trip</button>
       </form>
@@ -37,9 +34,10 @@
         <h2>Will the train beat the bus?</h2>
         <p>Press Check my trip. I'll ask the railway site and the bus site for their past times, with your permission, and count the days.</p>
       </div></template>
-      <section id="card" aria-labelledby="card-title">
-        <h2 id="card-title">Your trip</h2>
-        <dl id="card-facts"></dl>
+      <section id="card" aria-labelledby="card-title" hidden>
+        <h2 id="card-title">Optional: try a demo seat hold</h2>
+        <p id="card-trip"></p>
+        <label>Seats <input name="seats" type="number" min="1" inputmode="numeric" form="trip-form"></label>
         <div id="card-end"></div>
       </section>
     </div>

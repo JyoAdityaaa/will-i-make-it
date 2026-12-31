@@ -43,6 +43,7 @@ class Page {
       if (this.saveForm()) this.check();
     });
     this.form.addEventListener("change", () => this.saveForm());
+    seats.addEventListener("change", () => this.saveForm()); // It sits outside the form, on the seat card.
     changeMinutes.addEventListener("input", () => {
       $("#change-value").textContent = `${changeMinutes.value} min`;
     });
@@ -189,13 +190,8 @@ class Page {
 
   showCard() {
     const { trip, hold } = planner;
-    const facts = {
-      Train: `${planner.train().name}, due ${clock(planner.train().arrives)}`,
-      Bus: planner.bus().name,
-      Date: dateLabel(trip.date),
-      Seats: String(trip.seats),
-    };
-    $("#card-facts").replaceChildren(...Object.entries(facts).flatMap(([label, value]) => [make("dt", label), make("dd", value)]));
+    $("#card").hidden = !(planner.answer || hold || this.holding);
+    $("#card-trip").textContent = `${planner.bus().name}, ${dateLabel(trip.date)}`;
     const end = $("#card-end");
     if (hold) {
       const link = make("a", "Open My holds on the bus site");
@@ -207,12 +203,8 @@ class Page {
       return;
     }
     if (this.holding) return;
-    const ready = planner.answer !== null;
-    const start = button(`Hold ${seatsText(trip.seats)}`, "", () => this.openHold());
-    start.disabled = !ready;
-    end.replaceChildren(start, make("p", ready
-      ? "Opens Demo Bus Stand's own window. You confirm there. Nothing to pay."
-      : "Check the trip first.", "muted"));
+    end.replaceChildren(button(`Hold ${seatsText(trip.seats)}`, "quiet", () => this.openHold()),
+      make("p", "Opens Demo Bus Stand's own window. You confirm there. No real seat, nothing to pay.", "muted"));
   }
 
   /** Open the bus site's own hold window. Only that site can hold a seat. */

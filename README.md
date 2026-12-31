@@ -9,14 +9,17 @@ your trip on past days and counts how often you would have caught it.
 
 | Site | Agents | What it does |
 | --- | --- | --- |
-| `sites/main` | `trip_guide`, `trip_checker` | The trip form, the answer, the trip card and the chat |
+| `sites/main` | `trip_guide`, `trip_checker` | The trip form, the answer and the chat |
 | `sites/railway` | `rail_records` | Planned times and past arrivals |
-| `sites/bus` | `bus_desk` | Bus times, past departures and seat holds |
+| `sites/bus` | `bus_desk` | Bus times, past departures and an optional demo seat hold |
 
 Each site needs its own address (origin). The main site asks before it contacts a partner.
 Its page then reads the partner's `past-runs.json` and counts the days in plain code. The
-agents see only the count. Seats are held in the bus site's own window and kept in that
-browser. A name typed there never reaches the chat, the AI or the main site.
+agents see only the count.
+
+After the answer, a visitor can also try a demo seat hold. It happens in the bus site's own
+window and is kept in that browser. A name typed there never reaches the chat, the AI or the
+main site.
 
 ## Run it (Node 22 or later)
 

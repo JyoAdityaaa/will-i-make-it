@@ -115,6 +115,7 @@ async function checkWithForm(page) {
 test("the form asks each partner's permission, then answers 7 of 10 with a safer trip", async () => {
   const { context, page } = await visit();
   await page.waitForFunction(() => !document.querySelector("#assistant-status").textContent.startsWith("Connecting"));
+  assert.equal(await page.locator("#card").isVisible(), false, "the seat extra waits for an answer");
   await shot(page, "1-start");
   await page.getByRole("button", { name: "Check my trip" }).click();
   await page.getByRole("heading", { name: "Ask Demo Railway Records?" }).waitFor();
