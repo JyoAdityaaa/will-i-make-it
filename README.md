@@ -29,10 +29,17 @@ Then open http://127.0.0.1:8090/. The form needs no AI key. The chat needs your 
 
 ## Put it online
 
-The three sites are three Cloudflare Pages projects built from this one repository. Each uses
-the build command `npm run build:live` and its own output folder: `dist/main`, `dist/railway`
-or `dist/bus`. Their addresses are in the `live` block of `sites.config.json`, because each
-site names the others. If an address changes, change it there and push.
+The three sites are three Cloudflare Workers with static files only, built from this one
+repository. Each uses the build command `npm run build:live` and its own deploy command:
+
+| Site | Worker name | Deploy command |
+| --- | --- | --- |
+| Main | `will-i-make-it` | `npx wrangler deploy -c hosting/main.jsonc` |
+| Railway | `demo-railway-records` | `npx wrangler deploy -c hosting/railway.jsonc` |
+| Bus | `demo-bus-stand` | `npx wrangler deploy -c hosting/bus.jsonc` |
+
+Their addresses are in the `live` block of `sites.config.json`, because each site names the
+others. If an address changes, change it there and push.
 
 ## Shared code
 
