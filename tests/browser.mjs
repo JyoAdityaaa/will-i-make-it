@@ -5,7 +5,8 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
-import { mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
 const SITES = JSON.parse(readFileSync(new URL("../sites.config.json", import.meta.url), "utf8")).local;
@@ -76,7 +77,7 @@ const router = createServer(async (request, response) => {
 await new Promise((resolve) => router.listen(11434, "127.0.0.1", resolve));
 
 // Set up --------------------------------------------------------------------------------
-const server = spawn(process.execPath, [new URL("../tools/serve.mjs", import.meta.url).pathname], { stdio: ["ignore", "pipe", "inherit"] });
+const server = spawn(process.execPath, [fileURLToPath(new URL("../tools/serve.mjs", import.meta.url))], { stdio: ["ignore", "pipe", "inherit"] });
 await new Promise((resolve) => {
   let seen = "";
   server.stdout.on("data", (data) => {
@@ -84,7 +85,12 @@ await new Promise((resolve) => {
     if (seen.trim().split("\n").length === 3) resolve();
   });
 });
-const browser = await chromium.launch({ timeout: 30000, executablePath: process.env.CHROME || "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+// Set CHROME to use a browser from another place.
+const chrome = [process.env.CHROME, "/usr/bin/google-chrome", "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"].find((file) => file && existsSync(file));
+if (!chrome) throw new Error("No Chrome found. Set CHROME to its full path.");
+const browser = await chromium.launch({ timeout: 30000, executablePath: chrome, args: process.platform === "linux" ? ["--no-sandbox"] : [] });
 
 async function visit(viewport = { width: 1280, height: 900 }) {
   const context = await browser.newContext({ viewport });

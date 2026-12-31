@@ -77,7 +77,7 @@ PLACE_NAMES = {"sri kala hasthi": "Srikalahasti"}
 
 # Stations and stops ----------------------------------------------------------------------
 stations = {}
-for feature in json.load(open(f"{SRC}/stations.json"))["features"]:
+for feature in json.load(open(f"{SRC}/stations.json", encoding="utf-8"))["features"]:
     if feature["geometry"] and feature["properties"]["name"]:
         lon, lat = feature["geometry"]["coordinates"][:2]
         code = feature["properties"]["code"]
@@ -108,10 +108,10 @@ def bus_kind(name):
 
 
 stops = {r["stop_id"]: (tidy(r["stop_name"]), (float(r["stop_lat"]), float(r["stop_lon"])))
-         for r in csv.DictReader(open(f"{SRC}/gtfs/stops.txt"))}
-kinds = {r["trip_id"]: r["trip_type"] for r in csv.DictReader(open(f"{SRC}/gtfs/trips.txt"))}
+         for r in csv.DictReader(open(f"{SRC}/gtfs/stops.txt", encoding="utf-8"))}
+kinds = {r["trip_id"]: r["trip_type"] for r in csv.DictReader(open(f"{SRC}/gtfs/trips.txt", encoding="utf-8"))}
 trips = collections.defaultdict(list)
-for r in csv.DictReader(open(f"{SRC}/gtfs/stop_times.txt")):
+for r in csv.DictReader(open(f"{SRC}/gtfs/stop_times.txt", encoding="utf-8")):
     if kinds[r["trip_id"]] not in CITY:
         clock = r["departure_time"] or r["arrival_time"]   # a few stops have no listed time
         minutes = int(clock[:-6]) * 60 + int(clock[-5:-3]) if clock else None
@@ -202,7 +202,7 @@ for trip, calls in trips.items():
 needed = {(trip, stop) for found in wanted.values() for trip, (_, stop, _) in found.items()}
 left = collections.defaultdict(dict)
 for file in sorted(glob.glob(f"{SRC}/buses/*.csv.gz")):
-    for r in csv.DictReader(gzip.open(file, "rt")):
+    for r in csv.DictReader(gzip.open(file, "rt", encoding="utf-8")):
         key = (r["service"], r["place_id"])
         if key not in needed or not r["dep"] or not r["sched"]:
             continue
@@ -254,7 +254,7 @@ for folder in ("railway", "bus"):
 
 
 def write(path, data):
-    with open(f"{ROOT}/sites/{path}", "w") as out:
+    with open(f"{ROOT}/sites/{path}", "w", encoding="utf-8", newline="\n") as out:
         json.dump(data, out, ensure_ascii=False, separators=(",", ":"))
         out.write("\n")
 
@@ -328,7 +328,7 @@ for index in kept:
     listed.append([name, round(at[0], 3), round(at[1], 3), {str(changes[c]): n for c, n in reach[index].items()}])
 for code in changes:
     path = f"{ROOT}/sites/bus/data/{code}.json"
-    data = json.load(open(path))
+    data = json.load(open(path, encoding="utf-8"))
     data["places"] = [listed[new[index]][0] for index in data["places"]]
     write(f"bus/data/{code}.json", data)
 write("main/places.json", {
